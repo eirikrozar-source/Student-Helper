@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIET Student LMS | Helping Partner</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo-group">
+                <div class="logo-crest">
+                    <svg viewBox="0 0 100 100" width="36" height="36">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#008542" stroke-width="4" />
+                        <path d="M 30,35 L 70,35 L 70,55 Q 70,75 50,85 Q 30,75 30,55 Z" fill="#008542" />
+                        <path d="M 38,40 L 62,40 L 62,55 Q 62,70 50,78 Q 38,70 38,55 Z" fill="#ffffff" />
+                        <text x="50" y="58" font-family="'Outfit', sans-serif" font-weight="bold" font-size="18"
+                            fill="#008542" text-anchor="middle">S</text>
+                    </svg>
+                </div>
+                <span class="logo-text">SIET <span class="logo-divider">|</span> <span
+                        class="logo-subtext">LMS</span></span>
+            </div>
+
+            <nav class="nav-links">
+                <button class="nav-btn" data-view="home">Home</button>
+                <button class="nav-btn active" data-view="courses">Courses</button>
+                <button class="nav-btn" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="assistant">Assistant</button>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">ER</div>
+                <div class="profile-info">
+                    <span class="user-name">EIRIK ROZAR</span>
+                    <span class="user-role">First Year Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-Navbar Breadcrumb (Visible context) -->
+    <section class="breadcrumb-bar">
+        <div class="breadcrumb-container" id="breadcrumb-links">
+            <span class="bread-item clickable" data-view="courses">Courses</span>
+            <span class="bread-separator" id="bread-sep-1">/</span>
+            <span class="bread-item" id="bread-current-course">Course Details</span>
+            <span class="bread-separator" id="bread-sep-2" style="display: none;">/</span>
+            <span class="bread-item" id="bread-current-question" style="display: none;">Question 1</span>
+        </div>
+    </section>
+
+    <!-- Main App Content Router Container -->
+    <main class="app-container">
+
+        <!-- ================= HOME VIEW ================= -->
+        <section id="view-home" class="content-view">
+            <div class="hero-section">
+                <h1 class="hero-title">Welcome to <span>SIET LMS</span> Portal</h1>
+                <p class="hero-subtitle">Your interactive gateway to programming excellence, data systems, and smart
+                    algorithmic thinking.</p>
+                <div class="hero-actions">
+                    <button class="action-btn-primary" onclick="switchView('courses')">Explore My Courses</button>
+                    <button class="action-btn-secondary" onclick="switchView('assistant')">AI Study Assistant</button>
+                    <button class="action-btn-secondary" onclick="switchView('dashboard')">Check Progress</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" onclick="switchView('courses')" style="cursor: pointer;">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Structured Curriculum</h3>
+                    <p>Designed specifically for first-year college students to learn key concepts from scratch.</p>
+                </div>
+                <div class="feature-card" onclick="switchView('courses')" style="cursor: pointer;">
+                    <div class="feature-icon">💻</div>
+                    <h3>Built-in Code Playgrounds</h3>
+                    <p>Write, run, and test code directly in your browser without any local development environment
+                        setups.</p>
+                </div>
+                <div class="feature-card" onclick="switchView('assistant')"
+                    style="cursor: pointer; border-color: var(--primary);">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Helping Partner</h3>
+                    <p>A smart, full-page study partner that tracks your day streak, teaches hard concepts, and
+                        schedules exam preparation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= COURSES VIEW (Default View) ================= -->
+        <section id="view-courses" class="content-view active">
+            <div class="section-header">
+                <h2>Programming & Systems Courses</h2>
+                <p>Select a course to start your learning journey. Completing levels unlocks coding ranks!</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Python Course -->
+                <div class="course-card" onclick="openCourse('python')">
+                    <div class="course-card-banner py-banner">
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <div class="course-card-content">
+                        <h3>Python Foundations</h3>
+                        <p>Learn programming logic, arrays, loops, and script execution. Perfect start for beginners.
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">🔒 4 Levels</span>
+                            <span class="meta-item">📝 10 Questions / Level</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar-label">
+                                <span>Progress</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Structure Course -->
+                <div class="course-card" onclick="openCourse('ds')">
+                    <div class="course-card-banner ds-banner">
+                        <span class="tech-badge">DSA</span>
+                    </div>
+                    <div class="course-card-content">
+                        <h3>Data Structures</h3>
+                        <p>Master Stacks, Queues, Linked Lists, and tree traversals. Build strong problem solving
+                            skills.</p>
+                        <div class="course-meta">
+                            <span class="meta-item">🔒 3 Levels</span>
+                            <span class="meta-item">📝 8 Questions / Level</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar-label">
+                                <span>Progress</span>
+                                <span>30%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DBMS Course -->
+                <div class="course-card" onclick="openCourse('dbms')">
+                    <div class="course-card-banner dbms-banner">
+                        <span class="tech-badge">DBMS</span>
+                    </div>
+                    <div class="course-card-content">
+                        <h3>Database Systems</h3>
+                        <p>Understand SQL Queries, relational database modeling, schemas, keys, and joins.</p>
+                        <div class="course-meta">
+                            <span class="meta-item">🔒 3 Levels</span>
+                            <span class="meta-item">📝 7 Questions / Level</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar-label">
+                                <span>Progress</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill completed-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Javascript Course -->
+                <div class="course-card" onclick="openCourse('javascript')">
+                    <div class="course-card-banner js-banner">
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                    <div class="course-card-content">
+                        <h3>Web JavaScript Basics</h3>
+                        <p>Learn core JS engine mechanisms, event handling, DOM manipulation, and frontend scripts.</p>
+                        <div class="course-meta">
+                            <span class="meta-item">🔒 4 Levels</span>
+                            <span class="meta-item">📝 9 Questions / Level</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar-label">
+                                <span>Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="content-view">
+            <div class="section-header">
+                <button class="back-courses-btn" onclick="switchView('courses')"
+                    style="margin-bottom: 12px; display: inline-flex; align-items: center; gap: 6px;">
+                    &larr; Back to Courses
+                </button>
+                <h2>Student Performance Analytics</h2>
+                <p>Track your level completions, grades, and average solving speeds.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-stat-card">
+                    <h4>Overall Completion</h4>
+                    <div class="circular-progress-wrap">
+                        <svg class="circular-progress" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#e9ecef" stroke-width="8" />
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#008542" stroke-width="8"
+                                stroke-dasharray="251.2" stroke-dashoffset="128.1" stroke-linecap="round" />
+                            <text x="50" y="55" font-family="'Outfit', sans-serif" font-weight="bold" font-size="18"
+                                fill="#212529" text-anchor="middle">49%</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <h4>Course Ranks & Badges</h4>
+                    <div class="badges-row">
+                        <div class="badge-item active" title="Completed SQL Database course!">
+                            <span class="badge-icon">🗄️</span>
+                            <span>SQL Expert</span>
+                        </div>
+                        <div class="badge-item active" title="Solved 20+ Python problems!">
+                            <span class="badge-icon">🐍</span>
+                            <span>Python Ninja</span>
+                        </div>
+                        <div class="badge-item locked" title="Unlock by completing Javascript course">
+                            <span class="badge-icon">🔒</span>
+                            <span>JS Creator</span>
+                        </div>
+                        <div class="badge-item locked" title="Unlock by completing DSA level 3">
+                            <span class="badge-icon">🔒</span>
+                            <span>DSA Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-table-container">
+                <h3>Level Completion Matrix</h3>
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Level 1</th>
+                            <th>Level 2</th>
+                            <th>Level 3</th>
+                            <th>Level 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill pending">In Progress</span></td>
+                            <td><span class="status-pill locked">Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Structures</strong></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill pending">In Progress</span></td>
+                            <td><span class="status-pill locked">Locked</span></td>
+                            <td><span class="status-pill not-available">N/A</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>DBMS</strong></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill completed">Completed</span></td>
+                            <td><span class="status-pill not-available">N/A</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td><span class="status-pill pending">Start Learning</span></td>
+                            <td><span class="status-pill locked">Locked</span></td>
+                            <td><span class="status-pill locked">Locked</span></td>
+                            <td><span class="status-pill locked">Locked</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= INDIVIDUAL COURSE DETAIL VIEW ================= -->
+        <section id="view-course-detail" class="content-view">
+            <div class="course-workspace">
+
+                <!-- Course Left Sidebar (Levels & Question list) -->
+                <aside class="course-sidebar">
+                    <div class="sidebar-header">
+                        <button class="back-courses-btn" onclick="switchView('courses')">
+                            ← All Courses
+                        </button>
+                        <h3 id="course-sidebar-title">Course Title</h3>
+                    </div>
+
+                    <!-- Levels Dropdown List Container -->
+                    <div class="levels-dropdown-container" id="levels-dropdown-container">
+                        <!-- For each level, a dropdown element will be dynamically generated here -->
+                    </div>
+                </aside>
+
+                <!-- Course Main Content Workspace -->
+                <article class="course-main-content">
+
+                    <!-- Course Welcome Panel -->
+                    <div class="course-welcome-panel" id="course-welcome-panel" style="display: flex;">
+                        <div class="welcome-card">
+                            <div class="welcome-icon">🎓</div>
+                            <h2 id="welcome-course-title">Welcome to Course!</h2>
+                            <p>Expand the dropdown options on the left to select a study module (question) and start
+                                coding.</p>
+                        </div>
+                    </div>
+
+                    <!-- Question View Panel -->
+                    <div class="question-panel" id="question-panel" style="display: none;">
+                        <div class="question-header">
+                            <h2 id="q-title">Q1: Question Title</h2>
+                            <div class="q-meta-badges">
+                                <span class="q-badge" id="q-type-badge">MCQ</span>
+                                <span class="q-badge" id="q-status-badge">Unsolved</span>
+                            </div>
+                        </div>
+
+                        <div class="q-description" id="q-description-content">
+                            <!-- Question description text / prompt goes here -->
+                        </div>
+
+                        <!-- MCQ Container (Q1 - Q3) -->
+                        <div class="mcq-container" id="mcq-container">
+                            <!-- Radio buttons or text fillups injected here -->
+                        </div>
+
+                        <!-- Coding Editor Area (Q4+) -->
+                        <div class="editor-container" id="coding-editor-container" style="display: none;">
+                            <div class="editor-header">
+                                <span>Code Workspace (JavaScript / Python)</span>
+                                <button class="reset-code-btn" onclick="resetWorkspaceCode()">Reset Code</button>
+                            </div>
+                            <div class="editor-textarea-wrapper">
+                                <div class="line-numbers" id="editor-line-numbers">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                                </div>
+                                <textarea id="code-editor" spellcheck="false"
+                                    placeholder="// Enter your code here..."></textarea>
+                            </div>
+
+                            <div class="custom-inputs-section">
+                                <label for="custom-console-input">Custom Console Inputs:</label>
+                                <input type="text" id="custom-console-input" placeholder="e.g., 5 10">
+                            </div>
+
+                            <div class="editor-actions">
+                                <button class="editor-btn-secondary" onclick="runCode()">Run Code (Terminal)</button>
+                                <button class="editor-btn-primary" onclick="submitCode()">Submit Code Solution</button>
+                            </div>
+
+                            <!-- Mock Code output console -->
+                            <div class="output-console-box">
+                                <div class="console-title">Execution Console Output:</div>
+                                <pre id="console-output">Console empty. Run your code to test cases.</pre>
+                            </div>
+                        </div>
+
+                        <!-- Answer Action button for MCQ / Fillups -->
+                        <div class="mcq-actions" id="mcq-actions-bar">
+                            <button class="action-btn-primary" onclick="verifyMcqAnswer()">Verify Answer</button>
+                            <span class="mcq-feedback" id="mcq-feedback-text"></span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= ASSISTANT VIEW ================= -->
+        <section id="view-assistant" class="content-view">
+            <div class="assistant-workspace">
+                <!-- Left Sidebar: Streak and Reminders -->
+                <aside class="assistant-sidebar">
+                    <div class="schedule-summary-card" id="learning-profile-card"
+                        style="display: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.03) 100%); border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 16px;">
+                        <h3
+                            style="color: #059669; border-bottom: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 12px; padding-bottom: 8px;">
+                            🧠 Learning Style</h3>
+                        <div id="learning-profile-content" style="font-size: 0.9rem; line-height: 1.5;">
+                            <!-- Populated dynamically when timetable is uploaded -->
+                        </div>
+                    </div>
+
+                    <div class="schedule-summary-card">
+                        <h3>Study Planner Summary</h3>
+                        <div class="schedule-items-list" id="schedule-items-list">
+                            <p class="empty-state">No schedule generated yet. Please upload your exam timetable using
+                                the <strong>+</strong> button in the chat area to begin.</p>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area: Chatbot Workspace -->
+                <article class="assistant-chat-container">
+                    <div class="assistant-chat-header"
+                        style="display: flex; align-items: center; justify-content: space-between;">
+                        <div class="chat-header-left" style="display: flex; align-items: center;">
+                            <button class="back-assistant-btn" onclick="switchView('courses')" title="Back to Courses">
+                                &larr; Back
+                            </button>
+                            <div class="chat-header-info">
+                                <div class="chat-header-avatar"
+                                    style="background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%); display: flex; align-items: center; justify-content: center;">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12 2C12 2 12.5 7.5 18 8C12.5 8.5 12 14 12 14C12 14 11.5 8.5 6 8C11.5 7.5 12 2 12 2Z"
+                                            fill="url(#gemini-grad)" />
+                                        <path
+                                            d="M19 13C19 13 19.25 15.75 22 16C19.25 16.25 19 19 19 19C19 19 18.75 16.25 16 16C18.75 15.75 19 13 19 13Z"
+                                            fill="url(#gemini-grad-small)" />
+                                        <defs>
+                                            <linearGradient id="gemini-grad" x1="6" y1="2" x2="18" y2="14"
+                                                gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#93c5fd" />
+                                                <stop offset="50%" stop-color="#a78bfa" />
+                                                <stop offset="100%" stop-color="#f472b6" />
+                                            </linearGradient>
+                                            <linearGradient id="gemini-grad-small" x1="16" y1="13" x2="22" y2="19"
+                                                gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#93c5fd" />
+                                                <stop offset="100%" stop-color="#f472b6" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Helping Partner Assistant</h4>
+                                    <span class="chat-status" id="assistant-user-greeting">Welcome Student!</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-header-right">
+                            <button class="chat-settings-btn" onclick="toggleApiKeySettings('assistant')"
+                                title="AI API Key Settings"
+                                style="color: var(--text-muted); font-size: 1.25rem; margin-right: 0;">⚙️</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="assistant-messages-container">
+                        <div class="chat-bubble bot-bubble">
+                            Hi! I am your <strong>Helping Partner Assistant</strong>. I will guide you through your
+                            daily tasks, help you build your streak, and schedule exam preparations! <br><br>
+                            Click the <strong>+</strong> button below to upload your exam timetable image. I will then
+                            schedule your daily prep blocks based on your preferred timings and customize study
+                            materials for both easy and hard topics!
+                        </div>
+                    </div>
+
+                    <form class="chat-input-area" onsubmit="handleSendAssistantChat(event)">
+                        <!-- Image upload trigger button '+' -->
+                        <button class="chat-attach-btn" type="button" onclick="triggerTimetableUpload()"
+                            title="Upload Exam Timetable">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                            </svg>
+                        </button>
+                        <input type="file" id="timetable-file-input" style="display: none;" accept="image/*"
+                            onchange="handleTimetableFile(event)">
+
+                        <input type="text" id="assistant-user-input"
+                            placeholder="Ask details, seek help, or upload timetable..." autocomplete="off">
+                        <button type="submit" class="chat-send-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18">
+                                <path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z" />
+                            </svg>
+                        </button>
+                    </form>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= SIGN UP / LOGIN OVERLAY ================= -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-card">
+            <!-- Header with logo and Crest -->
+            <div class="auth-header">
+                <div class="logo-crest">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#008542" stroke-width="4" />
+                        <path d="M 30,35 L 70,35 L 70,55 Q 70,75 50,85 Q 30,75 30,55 Z" fill="#008542" />
+                        <path d="M 38,40 L 62,40 L 62,55 Q 62,70 50,78 Q 38,70 38,55 Z" fill="#ffffff" />
+                        <text x="50" y="58" font-family="'Outfit', sans-serif" font-weight="bold" font-size="18"
+                            fill="#008542" text-anchor="middle">S</text>
+                    </svg>
+                </div>
+                <h2>SIET Student LMS</h2>
+                <p id="auth-subtitle">Create your student account to access the portal</p>
+            </div>
+
+            <!-- Sign Up Form View -->
+            <div id="signup-view" class="auth-form-view">
+                <form id="signup-form" onsubmit="handleSignUpSubmit(event)">
+                    <div class="input-group">
+                        <label for="reg-fullname">Full Name</label>
+                        <input type="text" id="reg-fullname" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="reg-year">Year of Study</label>
+                            <select id="reg-year" required>
+                                <option value="First Year Student">First Year</option>
+                                <option value="Second Year Student">Second Year</option>
+                                <option value="Third Year Student">Third Year</option>
+                                <option value="Fourth Year Student">Fourth Year</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-dept">Department</label>
+                            <select id="reg-dept" required>
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-username">Set Username</label>
+                        <input type="text" id="reg-username" placeholder="Choose username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Set Password</label>
+                        <input type="password" id="reg-password" placeholder="Choose password" required>
+                    </div>
+                    <button type="submit" class="action-btn-primary auth-submit-btn">Register & Start Learning</button>
+                    <p class="auth-toggle-link">Already have an account? <span onclick="toggleAuthForms(true)">Log
+                            In</span></p>
+                </form>
+            </div>
+
+            <!-- Login Form View -->
+            <div id="login-view" class="auth-form-view hidden">
+                <form id="login-form" onsubmit="handleLoginSubmit(event)">
+                    <div class="input-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Enter username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+                    <div id="login-error-msg" class="auth-error-text hidden">Invalid username or password!</div>
+                    <button type="submit" class="action-btn-primary auth-submit-btn">Access Account</button>
+                    <p class="auth-toggle-link">First time here? <span onclick="toggleAuthForms(false)">Sign Up</span>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= "HELPING PARTNER" AI CHATBOT ================= -->
+    <div class="chatbot-container" id="chatbot-container">
+
+        <!-- Floating Toggle button with animated SVG robot -->
+        <button class="chatbot-toggle" id="chatbot-toggle-btn" onclick="toggleChatbot()" title="Ask Helping Partner AI">
+            <div class="bot-icon-wrapper" id="bot-icon-wrapper">
+                <svg class="bot-svg-icon" id="bot-svg-main" viewBox="0 0 60 60" width="42" height="42">
+                    <defs>
+                        <radialGradient id="head-grad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#00b359" />
+                            <stop offset="100%" stop-color="#005a2e" />
+                        </radialGradient>
+                    </defs>
+                    <!-- Head -->
+                    <rect x="12" y="14" width="36" height="28" rx="8" fill="url(#head-grad)"
+                        stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+                    <!-- Eyes -->
+                    <circle cx="22" cy="25" r="5" fill="#0f172a" />
+                    <circle cx="38" cy="25" r="5" fill="#0f172a" />
+                    <circle class="bot-eye" cx="22" cy="25" r="3" fill="#00e5ff" />
+                    <circle class="bot-eye" cx="38" cy="25" r="3" fill="#00e5ff" />
+                    <circle cx="23" cy="24" r="1" fill="white" />
+                    <circle cx="39" cy="24" r="1" fill="white" />
+                    <!-- Mouth -->
+                    <path class="bot-mouth" d="M 20,34 Q 30,40 40,34" stroke="rgba(255,255,255,0.7)" stroke-width="2"
+                        fill="none" stroke-linecap="round" />
+                    <!-- Antenna -->
+                    <line x1="30" y1="14" x2="30" y2="6" stroke="rgba(255,255,255,0.5)" stroke-width="2"
+                        stroke-linecap="round" />
+                    <circle cx="30" cy="5" r="2.5" fill="#00e5ff" class="antenna-dot" />
+                    <!-- Ears -->
+                    <rect x="6" y="22" width="6" height="10" rx="3" fill="#006c35" />
+                    <rect x="48" y="22" width="6" height="10" rx="3" fill="#006c35" />
+                </svg>
+            </div>
+            <span class="bot-role-badge">🎓</span>
+            <span class="chat-pulse"></span>
+            <span class="chat-lbl">Helping Partner</span>
+        </button>
+
+        <!-- Chat window -->
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header" id="chat-window-header">
+                <div class="chat-header-info">
+                    <div class="chat-header-avatar">
+                        <svg viewBox="0 0 40 40" width="36" height="36">
+                            <rect x="8" y="8" width="24" height="20" rx="5" fill="#008542" />
+                            <circle cx="15" cy="17" r="3" fill="#00e5ff" />
+                            <circle cx="25" cy="17" r="3" fill="#00e5ff" />
+                            <path d="M 13,23 Q 20,27 27,23" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"
+                                fill="none" stroke-linecap="round" />
+                            <line x1="20" y1="8" x2="20" y2="3" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+                            <circle cx="20" cy="2.5" r="1.5" fill="#00e5ff" />
+                            <rect x="12" y="30" width="16" height="8" rx="3" fill="#006c35" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 id="chat-header-name">Helping Partner</h4>
+                        <span class="chat-status">LMS Assistant</span>
+                    </div>
+                </div>
+                <div class="chat-header-actions" style="display: flex; align-items: center;">
+                    <button class="chat-settings-btn" onclick="toggleApiKeySettings('chatbot')"
+                        title="AI API Key Settings">⚙️</button>
+                    <button class="chat-close-btn" onclick="toggleChatbot()">&times;</button>
+                </div>
+            </div>
+
+            <!-- Chat message logs -->
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-bubble bot-bubble" id="chatbot-welcome-message-node">
+                    Hi! I am your <strong>Helping Partner</strong>. I can assist you with portal navigation,
+                    language recommendations, code logic hints, and answer questions about <em>any</em>
+                    programming language!
+                </div>
+            </div>
+
+            <!-- Chat quick suggestions -->
+            <div class="chat-quick-suggestions" id="chat-suggestions-box"></div>
+
+            <!-- Chat input form -->
+            <form class="chat-input-area" id="chat-input-form" onsubmit="handleSendChat(event)">
+                <input type="text" id="chat-user-input" placeholder="Ask about any language or concept..."
+                    autocomplete="off">
+                <button type="submit" class="chat-send-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,796 @@
+{
+    "python": {
+        "title": "Python Foundations",
+        "bannerClass": "py-banner",
+        "levels": [
+            {
+                "id": 1,
+                "title": "Level 1 - Core Variables",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Python Identifiers",
+                        "desc": "Which of the following is an invalid identifier in Python?",
+                        "options": [
+                            "my_var",
+                            "_var123",
+                            "2var",
+                            "Var_2"
+                        ],
+                        "answer": 2,
+                        "completed": true,
+                        "userAnswer": 2
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Variables Allocation",
+                        "desc": "What is the output of: x = 5; y = x; y = 10; print(x)?",
+                        "options": [
+                            "5",
+                            "10",
+                            "Error",
+                            "None"
+                        ],
+                        "answer": 0,
+                        "completed": true,
+                        "userAnswer": 0
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Exponent Operator",
+                        "desc": "Type the operator used for finding exponents in Python (e.g., 2 raised to 3).",
+                        "answer": "**",
+                        "completed": true,
+                        "userAnswer": "**"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Print Greeting",
+                        "desc": "Write a program that takes a string input name and prints: <code>Hello, [name]!</code>\n\nExample:\nInput: <code>Alice</code>\nOutput: <code>Hello, Alice!</code>",
+                        "boilerplate": "name = input()\n# Write your print statement below\n",
+                        "solution": "name = input()\nprint(f\"Hello, {name}!\")",
+                        "completed": true,
+                        "userCode": "name = input()\nprint(f\"Hello, {name}!\")",
+                        "testCases": {
+                            "input": "Alice",
+                            "expected": "Hello, Alice!"
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "type": "coding",
+                        "title": "Simple Summation",
+                        "desc": "Read two integer values separated by space and print their summation.\n\nExample:\nInput: <code>3 7</code>\nOutput: <code>10</code>",
+                        "boilerplate": "inputs = input().split()\na = int(inputs[0])\nb = int(inputs[1])\n# Write your code to print sum\n",
+                        "solution": "inputs = input().split()\na = int(inputs[0])\nb = int(inputs[1])\nprint(a + b)",
+                        "completed": true,
+                        "userCode": "inputs = input().split()\na = int(inputs[0])\nb = int(inputs[1])\nprint(a + b)",
+                        "testCases": {
+                            "input": "3 7",
+                            "expected": "10"
+                        }
+                    },
+                    {
+                        "id": 6,
+                        "type": "coding",
+                        "title": "Odd or Even Checker",
+                        "desc": "Read an integer input and print <code>Odd</code> or <code>Even</code> depending on the value.",
+                        "boilerplate": "n = int(input())\n# Write checker below\n",
+                        "solution": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                        "completed": true,
+                        "userCode": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                        "testCases": {
+                            "input": "6",
+                            "expected": "Even"
+                        }
+                    },
+                    {
+                        "id": 7,
+                        "type": "coding",
+                        "title": "Area of Square",
+                        "desc": "Read the side length 's' (integer) and calculate the area of the square.",
+                        "boilerplate": "side = int(input())\n# Calculate and print area\n",
+                        "solution": "side = int(input())\nprint(side * side)",
+                        "completed": true,
+                        "userCode": "side = int(input())\nprint(side * side)",
+                        "testCases": {
+                            "input": "5",
+                            "expected": "25"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "title": "Level 2 - Lists & Loops",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "List Append",
+                        "desc": "Which list method inserts an item at the end in Python?",
+                        "options": [
+                            "insert()",
+                            "add()",
+                            "append()",
+                            "push()"
+                        ],
+                        "answer": 2,
+                        "completed": true,
+                        "userAnswer": 2
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Range Iterator",
+                        "desc": "What integers are generated by range(2, 6)?",
+                        "options": [
+                            "2, 3, 4, 5",
+                            "2, 3, 4, 5, 6",
+                            "3, 4, 5, 6",
+                            "2, 4, 6"
+                        ],
+                        "answer": 0,
+                        "completed": true,
+                        "userAnswer": 0
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Length Function",
+                        "desc": "What built-in function is used to get the number of items in a list?",
+                        "answer": "len",
+                        "completed": true,
+                        "userAnswer": "len"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Sum of List",
+                        "desc": "Read a list of integers space-separated, sum them up and print the result.\n\nExample:\nInput: <code>1 2 3 4</code>\nOutput: <code>10</code>",
+                        "boilerplate": "numbers = [int(x) for x in input().split()]\n# Sum elements\n",
+                        "solution": "numbers = [int(x) for x in input().split()]\nprint(sum(numbers))",
+                        "completed": true,
+                        "userCode": "numbers = [int(x) for x in input().split()]\nprint(sum(numbers))",
+                        "testCases": {
+                            "input": "1 2 3 4",
+                            "expected": "10"
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "type": "coding",
+                        "title": "Filter Even Numbers",
+                        "desc": "Read a space-separated integer list and print all even values space-separated.\n\nExample:\nInput: <code>1 4 5 8 9</code>\nOutput: <code>4 8</code>",
+                        "boilerplate": "nums = [int(x) for x in input().split()]\n# Print even values space separated\n",
+                        "solution": "nums = [int(x) for x in input().split()]\nevens = [str(x) for x in nums if x % 2 == 0]\nprint(\" \".join(evens))",
+                        "completed": true,
+                        "userCode": "nums = [int(x) for x in input().split()]\nevens = [str(x) for x in nums if x % 2 == 0]\nprint(\" \".join(evens))",
+                        "testCases": {
+                            "input": "1 4 5 8 9",
+                            "expected": "4 8"
+                        }
+                    },
+                    {
+                        "id": 6,
+                        "type": "coding",
+                        "title": "Factorial Calculation",
+                        "desc": "Calculate the factorial of a given integer N.\n\nExample:\nInput: <code>5</code>\nOutput: <code>120</code>",
+                        "boilerplate": "n = int(input())\n# Print N factorial\n",
+                        "solution": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)",
+                        "completed": true,
+                        "userCode": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)",
+                        "testCases": {
+                            "input": "5",
+                            "expected": "120"
+                        }
+                    },
+                    {
+                        "id": 7,
+                        "type": "coding",
+                        "title": "Fibonacci Series",
+                        "desc": "Generate the first N numbers of the Fibonacci sequence, space-separated.\n\nExample:\nInput: <code>5</code>\nOutput: <code>0 1 1 2 3</code>",
+                        "boilerplate": "n = int(input())\n# Print Fibonacci values\n",
+                        "solution": "n = int(input())\nseries = []\na, b = 0, 1\nfor _ in range(n):\n    series.append(str(a))\n    a, b = b, a + b\nprint(\" \".join(series))",
+                        "completed": true,
+                        "userCode": "n = int(input())\nseries = []\na, b = 0, 1\nfor _ in range(n):\n    series.append(str(a))\n    a, b = b, a + b\nprint(\" \".join(series))",
+                        "testCases": {
+                            "input": "5",
+                            "expected": "0 1 1 2 3"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "title": "Level 3 - Functions & Scope",
+                "status": "pending",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Function Definition",
+                        "desc": "Which keyword is used to declare a function in Python?",
+                        "options": [
+                            "func",
+                            "def",
+                            "function",
+                            "lambda"
+                        ],
+                        "answer": 1,
+                        "completed": false
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Return Values",
+                        "desc": "If a function doesn't contain a return statement, what value does it yield in Python?",
+                        "options": [
+                            "0",
+                            "False",
+                            "None",
+                            "Error"
+                        ],
+                        "answer": 2,
+                        "completed": false
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Lambda Syntax",
+                        "desc": "What keyword specifies anonymous one-liner functions in Python?",
+                        "answer": "lambda",
+                        "completed": false
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Define Power Function",
+                        "desc": "Write a function <code>power(base, exp)</code> that returns the base raised to the exponent. Read inputs base and exp space separated and print result.\n\nExample:\nInput: <code>2 5</code>\nOutput: <code>32</code>",
+                        "boilerplate": "def power(base, exp):\n    # Write logic\n    pass\n\nvals = [int(x) for x in input().split()]\nprint(power(vals[0], vals[1]))",
+                        "solution": "def power(base, exp):\n    return base ** exp\n\nvals = [int(x) for x in input().split()]\nprint(power(vals[0], vals[1]))",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "2 5",
+                            "expected": "32"
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "type": "coding",
+                        "title": "String Reverse Logic",
+                        "desc": "Write a function that accepts a string and returns it reversed.\n\nExample:\nInput: <code>SIET</code>\nOutput: <code>TEIS</code>",
+                        "boilerplate": "def reverse_string(s):\n    # Write logic\n    pass\n\nprint(reverse_string(input()))",
+                        "solution": "def reverse_string(s):\n    return s[::-1]\n\nprint(reverse_string(input()))",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "SIET",
+                            "expected": "TEIS"
+                        }
+                    },
+                    {
+                        "id": 6,
+                        "type": "coding",
+                        "title": "Prime Checker",
+                        "desc": "Write a function to check if a number is prime. Print <code>True</code> or <code>False</code>.",
+                        "boilerplate": "def is_prime(num):\n    # Return True or False\n    pass\n\nprint(is_prime(int(input())))",
+                        "solution": "def is_prime(num):\n    if num < 2: return False\n    for i in range(2, int(num**0.5)+1):\n        if num % i == 0: return False\n    return True\n\nprint(is_prime(int(input())))",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "11",
+                            "expected": "True"
+                        }
+                    },
+                    {
+                        "id": 7,
+                        "type": "coding",
+                        "title": "Count Vowels",
+                        "desc": "Write a function that counts and returns the number of vowels (a,e,i,o,u - case insensitive) in a string.",
+                        "boilerplate": "def count_vowels(s):\n    # Return count\n    pass\n\nprint(count_vowels(input()))",
+                        "solution": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n\nprint(count_vowels(input()))",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "College",
+                            "expected": "3"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "title": "Level 4 - OOP Principles",
+                "status": "locked",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Constructor Name",
+                        "desc": "What special method acts as a class constructor in Python?",
+                        "options": [
+                            "__init__",
+                            "__new__",
+                            "init()",
+                            "construct()"
+                        ],
+                        "answer": 0,
+                        "completed": false
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Inheritance Operator",
+                        "desc": "How does a class inherit another class in Python?",
+                        "options": [
+                            "class Child : Parent:",
+                            "class Child(Parent):",
+                            "class Child inherits Parent:",
+                            "class Child extends Parent:"
+                        ],
+                        "answer": 1,
+                        "completed": false
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Self reference",
+                        "desc": "What parameter variable is traditionally used inside methods to point to the current object instance?",
+                        "answer": "self",
+                        "completed": false
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Class Definition",
+                        "desc": "Define a class named <code>Rectangle</code> with width and height properties, and a method <code>get_area()</code>. Read side dimensions and print calculated area.",
+                        "boilerplate": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    # Add area method\n\nvals = [int(x) for x in input().split()]\nr = Rectangle(vals[0], vals[1])\nprint(r.get_area())",
+                        "solution": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def get_area(self):\n        return self.w * self.h\n\nvals = [int(x) for x in input().split()]\nr = Rectangle(vals[0], vals[1])\nprint(r.get_area())",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "4 6",
+                            "expected": "24"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "ds": {
+        "title": "Data Structures",
+        "bannerClass": "ds-banner",
+        "levels": [
+            {
+                "id": 1,
+                "title": "Level 1 - Arrays & Stacks",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "LIFO Ordering",
+                        "desc": "Which data structure follows the Last-In-First-Out (LIFO) protocol?",
+                        "options": [
+                            "Queue",
+                            "Stack",
+                            "Heap",
+                            "Graph"
+                        ],
+                        "answer": 1,
+                        "completed": true,
+                        "userAnswer": 1
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Array Search Speed",
+                        "desc": "What is the average time complexity of searching an element in an unsorted array of size N?",
+                        "options": [
+                            "O(1)",
+                            "O(log N)",
+                            "O(N)",
+                            "O(N log N)"
+                        ],
+                        "answer": 2,
+                        "completed": true,
+                        "userAnswer": 2
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Stack Insertion",
+                        "desc": "What term describes the operation of adding an item onto a stack?",
+                        "answer": "push",
+                        "completed": true,
+                        "userAnswer": "push"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Array Min Element",
+                        "desc": "Find and print the minimum element of a given integer array.",
+                        "boilerplate": "nums = [int(x) for x in input().split()]\n# Print min value\n",
+                        "solution": "nums = [int(x) for x in input().split()]\nprint(min(nums))",
+                        "completed": true,
+                        "userCode": "nums = [int(x) for x in input().split()]\nprint(min(nums))",
+                        "testCases": {
+                            "input": "12 4 9 45 2",
+                            "expected": "2"
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "type": "coding",
+                        "title": "Stack Operations",
+                        "desc": "Given operations e.g. <code>push 5</code>, <code>push 9</code>, <code>pop</code>. Print the element at the top of the stack.",
+                        "boilerplate": "# Write stack actions\nstack = []\n# Read inputs and push/pop\n",
+                        "solution": "stack = []\nfor action in input().split(\",\"):\n    parts = action.strip().split()\n    if parts[0] == \"push\":\n        stack.append(parts[1])\n    elif parts[0] == \"pop\" and stack:\n        stack.pop()\nprint(stack[-1] if stack else \"Empty\")",
+                        "completed": true,
+                        "userCode": "stack = []\nfor action in input().split(\",\"):\n    parts = action.strip().split()\n    if parts[0] == \"push\":\n        stack.append(parts[1])\n    elif parts[0] == \"pop\" and stack:\n        stack.pop()\nprint(stack[-1] if stack else \"Empty\")",
+                        "testCases": {
+                            "input": "push 10, push 20, pop, push 30",
+                            "expected": "30"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "title": "Level 2 - Queues & Lists",
+                "status": "pending",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "FIFO Order",
+                        "desc": "Which data structure follows the First-In-First-Out (FIFO) principle?",
+                        "options": [
+                            "Stack",
+                            "Queue",
+                            "Binary Tree",
+                            "Stack & Queue"
+                        ],
+                        "answer": 1,
+                        "completed": false
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Linked List Access",
+                        "desc": "What is the worst-case complexity to access an element at index K in a Singly Linked List?",
+                        "options": [
+                            "O(1)",
+                            "O(log N)",
+                            "O(N)",
+                            "O(K)"
+                        ],
+                        "answer": 2,
+                        "completed": false
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Queue Deletion",
+                        "desc": "What term describes the operation of removing an item from a queue?",
+                        "answer": "dequeue",
+                        "completed": false
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Reverse Linked List",
+                        "desc": "Given a space-separated sequence, print them in reverse order using custom pointers concept.",
+                        "boilerplate": "items = input().split()\n# Print elements in reverse order\n",
+                        "solution": "items = input().split()\nprint(\" \".join(items[::-1]))",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "1 2 3 4 5",
+                            "expected": "5 4 3 2 1"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "title": "Level 3 - Trees & Graphs",
+                "status": "locked",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Root Node",
+                        "desc": "What is the topmost node in a tree hierarchy?",
+                        "options": [
+                            "Leaf",
+                            "Child",
+                            "Root",
+                            "Parent"
+                        ],
+                        "answer": 2,
+                        "completed": false
+                    }
+                ]
+            }
+        ]
+    },
+    "dbms": {
+        "title": "Database Systems",
+        "bannerClass": "dbms-banner",
+        "levels": [
+            {
+                "id": 1,
+                "title": "Level 1 - Basic SQL",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "SQL Definition",
+                        "desc": "What does SQL stand for?",
+                        "options": [
+                            "Simple Query Language",
+                            "Structured Query Language",
+                            "Schema Query Language",
+                            "System Query Link"
+                        ],
+                        "answer": 1,
+                        "completed": true,
+                        "userAnswer": 1
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Fetch Keyword",
+                        "desc": "Which keyword is used to retrieve data from a database table?",
+                        "options": [
+                            "GET",
+                            "EXTRACT",
+                            "SELECT",
+                            "FETCH"
+                        ],
+                        "answer": 2,
+                        "completed": true,
+                        "userAnswer": 2
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Filter Command",
+                        "desc": "Which SQL clause is used to filter records?",
+                        "answer": "WHERE",
+                        "completed": true,
+                        "userAnswer": "WHERE"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Simple Select",
+                        "desc": "Write a SQL query query that returns all entries from table <code>STUDENTS</code>.",
+                        "boilerplate": "# Write query below\nSELECT ",
+                        "solution": "SELECT * FROM STUDENTS;",
+                        "completed": true,
+                        "userCode": "SELECT * FROM STUDENTS;",
+                        "testCases": {
+                            "input": "",
+                            "expected": "SELECT * FROM STUDENTS;"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "title": "Level 2 - Relational Keys",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Primary Key",
+                        "desc": "Can a Primary Key column hold NULL values?",
+                        "options": [
+                            "Yes, always",
+                            "No, never",
+                            "Only if configured",
+                            "Depends on DB"
+                        ],
+                        "answer": 1,
+                        "completed": true,
+                        "userAnswer": 1
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Foreign Key",
+                        "desc": "What is a Foreign Key used for?",
+                        "options": [
+                            "Encrypting tables",
+                            "Linking two tables",
+                            "Validating passwords",
+                            "Creating schemas"
+                        ],
+                        "answer": 1,
+                        "completed": true,
+                        "userAnswer": 1
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Constraint Name",
+                        "desc": "What keyword specifies that values in a column must be distinct?",
+                        "answer": "UNIQUE",
+                        "completed": true,
+                        "userAnswer": "UNIQUE"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Insert Statement",
+                        "desc": "Write SQL query to insert row into table <code>LOGS</code> (id=1, value='Solve').",
+                        "boilerplate": "INSERT INTO ",
+                        "solution": "INSERT INTO LOGS VALUES (1, 'Solve');",
+                        "completed": true,
+                        "userCode": "INSERT INTO LOGS VALUES (1, 'Solve');",
+                        "testCases": {
+                            "input": "",
+                            "expected": "INSERT INTO LOGS VALUES (1, 'Solve');"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "title": "Level 3 - Joins & Indexes",
+                "status": "completed",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Default Join",
+                        "desc": "What is the default join type if only JOIN is written in query?",
+                        "options": [
+                            "LEFT JOIN",
+                            "RIGHT JOIN",
+                            "INNER JOIN",
+                            "FULL JOIN"
+                        ],
+                        "answer": 2,
+                        "completed": true,
+                        "userAnswer": 2
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "SQL Delete vs Truncate",
+                        "desc": "Which statement deletes all rows from a table and cannot be rolled back easily?",
+                        "options": [
+                            "DELETE FROM",
+                            "TRUNCATE TABLE",
+                            "REMOVE TABLE",
+                            "DROP TABLE"
+                        ],
+                        "answer": 1,
+                        "completed": true,
+                        "userAnswer": 1
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Grouping Clause",
+                        "desc": "Which SQL clause groups rows sharing common properties?",
+                        "answer": "GROUP BY",
+                        "completed": true,
+                        "userAnswer": "GROUP BY"
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Inner Join Query",
+                        "desc": "Write SQL joining <code>COURSES</code> and <code>USERS</code> on <code>id</code>.",
+                        "boilerplate": "SELECT * FROM COURSES ",
+                        "solution": "SELECT * FROM COURSES INNER JOIN USERS ON COURSES.id = USERS.id;",
+                        "completed": true,
+                        "userCode": "SELECT * FROM COURSES INNER JOIN USERS ON COURSES.id = USERS.id;",
+                        "testCases": {
+                            "input": "",
+                            "expected": "SELECT * FROM COURSES INNER JOIN USERS ON COURSES.id = USERS.id;"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "javascript": {
+        "title": "JavaScript Basics",
+        "bannerClass": "js-banner",
+        "levels": [
+            {
+                "id": 1,
+                "title": "Level 1 - Syntax basics",
+                "status": "pending",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Declare variable",
+                        "desc": "Which of the following is not a valid JS variable declaration keyword?",
+                        "options": [
+                            "var",
+                            "let",
+                            "const",
+                            "set"
+                        ],
+                        "answer": 3,
+                        "completed": false
+                    },
+                    {
+                        "id": 2,
+                        "type": "mcq",
+                        "title": "Strict Equality",
+                        "desc": "What comparison operator checks value AND type equality in JavaScript?",
+                        "options": [
+                            "==",
+                            "===",
+                            "=",
+                            "!="
+                        ],
+                        "answer": 1,
+                        "completed": false
+                    },
+                    {
+                        "id": 3,
+                        "type": "fillup",
+                        "title": "Console print",
+                        "desc": "What standard Console method outputs messages to log debugger?",
+                        "answer": "console.log",
+                        "completed": false
+                    },
+                    {
+                        "id": 4,
+                        "type": "coding",
+                        "title": "Find Double",
+                        "desc": "Write a JS program that multiplies a input integer by 2 and returns it.",
+                        "boilerplate": "function getDouble(val) {\n    // Write code here\n    return val;\n}\n// Read input and console.log the function execution output\nconsole.log(getDouble(Number(readline())));",
+                        "solution": "function getDouble(val) {\n    return val * 2;\n}\nconsole.log(getDouble(Number(readline())));",
+                        "completed": false,
+                        "userCode": "",
+                        "testCases": {
+                            "input": "15",
+                            "expected": "30"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "title": "Level 2 - DOM elements",
+                "status": "locked",
+                "questions": [
+                    {
+                        "id": 1,
+                        "type": "mcq",
+                        "title": "Get element",
+                        "desc": "Which document method fetches element by ID?",
+                        "options": [
+                            "querySelector()",
+                            "getElementById()",
+                            "getElementsByClass()",
+                            "fetch()"
+                        ],
+                        "answer": 1,
+                        "completed": false
+                    }
+                ]
+            }
+        ]
+    }
+}
